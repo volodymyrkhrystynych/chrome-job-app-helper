@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job App Helper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      width: 340px;
+      padding: 16px;
+      color: #222;
+    }
+    h2 { font-size: 15px; margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; margin-top: 12px; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    input:focus, textarea:focus { outline: 2px solid #3b82f6; border-color: transparent; }
+    .hint { color: #666; font-size: 11px; margin-top: 3px; }
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 8px;
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #1a252f; }
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      text-align: center;
+      min-height: 16px;
+      color: #27ae60;
+    }
+    #status.error { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <h2>Job App Helper</h2>
+
+  <label for="ollamaModel">Ollama Model</label>
+  <input type="text" id="ollamaModel" placeholder="gemma3:4b" />
+  <p class="hint">Must be pulled locally. Defaults to gemma3:4b.</p>
+
+  <p class="hint" style="margin-top:12px;">Edit <strong>context.txt</strong> in the extension folder to update your resume/background.</p>
+
+  <button id="saveBtn">Save</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

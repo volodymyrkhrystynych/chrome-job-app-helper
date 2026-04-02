@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Job App Helper",
+  "version": "1.0",
+  "description": "Highlight a question, get an AI answer based on your context doc.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Job App Helper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "contextMenus",
+    "clipboardWrite",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:11434/*"
+  ]
+}
